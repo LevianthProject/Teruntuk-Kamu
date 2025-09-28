@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special For You <3 </title> <link rel="stylesheet" href="styleGlobal.css">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link
+                href="https://fonts.googleapis.com/css2?family=Merienda:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;900&display=swap"
+                rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="question-container">
+        <p id="question">haloooo gimana keadaan kamuu sekarang </p>
+        <div class="col-button">
+            <button class="button--wayra button" onclick="handleAnswer('good')">Good</button>
+            <button class="button--wayra button" onclick="handleAnswer('bad')">Bad</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h5>By: Haikal ❤️</h5>
+    </div>
+
+
+    <script>
+        let currentQuestion = 1;
+
+        function handleAnswer(answer) {
+            const questionContainer = document.getElementById("question-container");
+
+            switch (currentQuestion) {
+                case 1:
+                    if (answer === 'bad') {
+                        questionContainer.innerHTML = `
+                            <p id="question">Okay it’s fine, Hope your day will be fine!</p>
+                        `;
+                        break;
+                    }
+                    questionContainer.innerHTML = `
+                        <p id="question">semoga keadaan nya baik-baik aja dan mood nya lagi bagus yaa</p>
+                        <div class="col-button">
+                        <button class="button--wayra button" onclick="handleAnswer('tiredYea')">Yea</button>
+                        <button class="button--wayra button" onclick="handleAnswer('tiredNope')">Nope</button>
+                        </div>
+                    `;
+                    break;
+                case 2:
+                    questionContainer.innerHTML = `
+                        <p id="question">jadiii kaka pengen bilang sesuatu sama kamu, dan ini tentang perasaan yang sudah lama tidak terbalaskan</p>
+                        <div class="col-button">
+                        <button class="button--wayra button" onclick="handleAnswer('whatsIt')">What’s it?</button>
+                        <button class="button--wayra button" onclick="handleAnswer('nope')">Nope</button>
+                        </div>
+                    `;
+                    break;
+                case 3:
+                    questionContainer.innerHTML = `
+                        <p id="question">Dan kaka harap kali ini semoga perasaan kaka yang sudah lama ini di bales dengan kalimat yang indah </p>
+                        <div class="col-button">
+                        <button class="button--wayra button" onclick="handleAnswer('why')">Why?</button>
+                        <button class="button--wayra button" onclick="handleAnswer('nope')">Nope</button>
+                        <div>
+                    `;
+                    break;
+                case 4:
+                    questionContainer.innerHTML = `
+                        <p id="question">"langsung deh ke intinya aja yaaa"</p>
+                        <button class="button--wayra button" onclick="handleAnswer('thanks')">Okay?!</button>
+                    `;
+                    break;
+                case 5:
+                    questionContainer.innerHTML = `
+                        <p id="question">kamu mau ga jadi pacar kaka?❤️</p>
+                        <a href="flowers.html"> <button class="button--wayra button" onclick="handleAnswer('andYouWantTo')">Yes!</button> </a>
+                    `;
+                    break;
+                default:
+                    if (answer === 'tiredNope') {
+                        questionContainer.innerHTML = `
+                            <p id="question">Okay it’s fine, Hope your day will be fine!</p>
+                        `;
+                        break;
+                    } else if (answer === 'tiredYea') {
+                        currentQuestion = 1;
+                    }
+                    break;
+            }
+
+            currentQuestion++;
+        }
+    </script>
+
+
+
+</body>
+
+</html>
